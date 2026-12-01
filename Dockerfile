@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM gradle:6.4.1-jdk8 AS build
 WORKDIR /workspace
 COPY simple-crud-api/ ./

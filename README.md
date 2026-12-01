@@ -36,8 +36,26 @@ The project has just two entities: Product and Category. There is a one-to-many 
 ## Download the Application
 You can clone this repository with HTTPS using the command below. You'll get two folders: *"./simple-crud-api"* and *"./simple-crud-frontend"*, containing the backend and the frontend projects respectively.
 ```bash
-git clone https://github.com/devtiagom/simple-crud-java-spring-react
+git clone https://github.com/mariafernandamirandaflores-lgtm/simple-crud-java-spring-react
 ```
+
+## Run with Docker Compose
+
+Docker Compose starts PostgreSQL, the Spring Boot API, and the React frontend. From the repository root, run:
+
+```bash
+docker compose up -d --build
+```
+
+Open the application at <http://localhost>. The API is available at <http://localhost:8080>. Compose keeps database files in the `postgres_data` volume. Set `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` in a local `.env` file before deployment to override the development defaults.
+
+To stop the services while preserving database data, run `docker compose down`. To also delete the database volume, run `docker compose down -v`.
+
+## Deploy automatically with a local GitHub Actions runner
+
+The workflow at `.github/workflows/deploy.yml` runs on each push to `master` and executes `docker compose up -d --build` on a self-hosted runner. Install Docker Engine with the Compose plugin on the deployment host, then in the repository's GitHub page open **Settings → Actions → Runners → New self-hosted runner** and follow GitHub's instructions for that host. Keep the runner service online and available to the repository; no GitHub-hosted runner is used. The runner account must be able to access Docker and bind ports 80 and 8080.
+
+For a private network or remote browser clients, set `REACT_APP_API_URL` to an API URL reachable by those browsers before the frontend image is built.
 
 ## 1 - Backend
 The backend is a rest API constructed with Java language using Spring Framework. The API uses Spring Data JPA, Hibernate Validator, Project Lombok to reduce boilerplate code, PostgreSQL as database and Gradle as build tool.
